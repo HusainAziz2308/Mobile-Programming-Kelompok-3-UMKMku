@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:umkmku/app/data/dummy_data.dart';
+import 'package:umkmku/app/data/new_products.dart';
 import 'package:umkmku/app/routes/app_routes.dart';
 import 'package:umkmku/app/theme/app_theme.dart';
 import 'package:umkmku/app/utils/format.dart';
@@ -33,6 +34,20 @@ class ProductsView extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 14),
+          Obx(() => Column(
+                children: [
+                  for (final p in newProducts)
+                    Card(
+                      color: Colors.white,
+                      child: ListTile(
+                        leading: Image.memory(p.photo,
+                            width: 52, height: 52, fit: BoxFit.cover),
+                        title: Text(p.name),
+                        subtitle: Text('Stok ${p.stock} | ${rupiah(p.price)}'),
+                      ),
+                    ),
+                ],
+              )),
           for (final p in DummyData.products)
             Padding(
               padding: const EdgeInsets.only(bottom: 10),

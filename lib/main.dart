@@ -8,6 +8,7 @@ import 'package:umkmku/firebase_options.dart';
 import 'package:umkmku/app/bindings/app_binding.dart';
 import 'package:umkmku/app/routes/app_pages.dart';
 import 'package:umkmku/app/routes/app_routes.dart';
+import 'package:umkmku/app/services/auth_service.dart';
 import 'package:umkmku/app/theme/app_theme.dart';
 
 Future<void> main() async {
@@ -23,6 +24,9 @@ Future<void> main() async {
     DeviceOrientation.portraitUp,
   ]);
 
+  // Pulihkan sesi sebelum aplikasi tampil
+  await Get.putAsync(() => AuthService().init(), permanent: true);
+
   runApp(const UmkmkuApp());
 }
 
@@ -36,7 +40,9 @@ class UmkmkuApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       initialBinding: AppBinding(),
-      initialRoute: Routes.login,
+      initialRoute: Get.find<AuthService>().isLoggedIn
+          ? Get.find<AuthService>().homeRoute
+          : Routes.login,
       getPages: AppPages.pages,
     );
   }

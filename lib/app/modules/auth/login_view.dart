@@ -5,7 +5,6 @@ import 'package:umkmku/app/routes/app_routes.dart';
 import 'package:umkmku/app/theme/app_theme.dart';
 import 'package:umkmku/app/widgets/app_button.dart';
 import 'package:umkmku/app/widgets/app_field.dart';
-import 'package:umkmku/app/widgets/segmented.dart';
 
 class LoginView extends StatelessWidget {
   const LoginView({super.key});
@@ -41,12 +40,6 @@ class LoginView extends StatelessWidget {
                   const Text('Belanja dan berjualan produk lokal',
                       style: TextStyle(color: AppColors.muted)),
                   const SizedBox(height: 20),
-                  Obx(() => Segmented(
-                        options: const ['Pembeli', 'Penjual'],
-                        selected: c.role.value,
-                        onChanged: (v) => c.role.value = v,
-                      )),
-                  const SizedBox(height: 14),
                   AppField(
                     label: 'Email',
                     hint: 'nama@email.com',
@@ -61,7 +54,10 @@ class LoginView extends StatelessWidget {
                     controller: c.passC,
                   ),
                   const SizedBox(height: 22),
-                  AppButton('Masuk', onTap: c.login),
+                  Obx(() => AppButton(
+                        c.loading.value ? 'Memproses...' : 'Masuk',
+                        onTap: c.loading.value ? null : c.login,
+                      )),
                   const SizedBox(height: 18),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,

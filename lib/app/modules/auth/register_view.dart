@@ -52,7 +52,10 @@ class RegisterView extends StatelessWidget {
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 16),
-          child: AppButton('Daftar', onTap: c.register),
+          child: Obx(() => AppButton(
+                c.loading.value ? 'Memproses...' : 'Daftar',
+                onTap: c.loading.value ? null : c.register,
+              )),
         ),
       ),
     );
